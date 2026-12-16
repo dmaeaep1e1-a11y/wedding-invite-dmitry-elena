@@ -370,7 +370,7 @@
     const guestNames = new URLSearchParams(window.location.search).get("guest");
     if (guestNames && guestNames.trim()) {
       const names = guestNames.trim();
-      const greeting = names === "Людмила"
+      const greeting = names === "Людмила" || names === "Наталья"
         ? `Дорогая ${names}!`
         : names === "Никита" || names === "Александр"
           ? `Дорогой ${names}!`
