@@ -316,7 +316,7 @@
         Елена
       </h1>
 
-      <p class="guest">Дорогие Светлана и Александр!</p>
+      <p class="guest" id="guest-salutation">Дорогие Светлана и Александр!</p>
 
       <p class="message">
         Мы приглашаем вас разделить с нами самый<br>
@@ -366,5 +366,11 @@
       </svg>
     </section>
   </main>
+  <script>
+    const guestNames = new URLSearchParams(window.location.search).get("guest");
+    if (guestNames && guestNames.trim()) {
+      document.getElementById("guest-salutation").textContent = `Дорогие ${guestNames.trim()}!`;
+    }
+  </script>
 </body>
 </html>
