@@ -369,7 +369,13 @@
   <script>
     const guestNames = new URLSearchParams(window.location.search).get("guest");
     if (guestNames && guestNames.trim()) {
-      document.getElementById("guest-salutation").textContent = `Дорогие ${guestNames.trim()}!`;
+      const names = guestNames.trim();
+      const greeting = names === "Людмила"
+        ? `Дорогая ${names}!`
+        : names === "Никита" || names === "Александр"
+          ? `Дорогой ${names}!`
+          : `Дорогие ${names}!`;
+      document.getElementById("guest-salutation").textContent = greeting;
     }
   </script>
 </body>
