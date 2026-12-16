@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Свадьба Дмитрия и Елены</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #4a5145;
+      --sage: #7d8972;
+      --sage-dark: #64705b;
+      --cream: #f7f4ed;
+      --paper: #fffdf7;
+      --gold: #b89b69;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(184, 155, 105, 0.10), transparent 24rem),
+        radial-gradient(circle at 88% 82%, rgba(125, 137, 114, 0.12), transparent 28rem),
+        var(--cream);
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .invitation {
+      position: relative;
+      width: min(920px, calc(100vw - 32px));
+      min-height: 640px;
+      margin: 32px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      background: var(--paper);
+      border: 1px solid rgba(184, 155, 105, 0.28);
+      box-shadow: 0 24px 70px rgba(74, 81, 69, 0.14);
+    }
+
+    .invitation::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(184, 155, 105, 0.34);
+      pointer-events: none;
+    }
+
+    .photo-panel {
+      position: relative;
+      min-height: 640px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(247, 244, 237, 0.12), rgba(74, 81, 69, 0.18)),
+        url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=88") center / cover;
+    }
+
+    .photo-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(53, 60, 48, 0.18));
+    }
+
+    .monogram {
+      position: absolute;
+      z-index: 2;
+      left: 32px;
+      top: 28px;
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 253, 247, 0.85);
+      border-radius: 50%;
+      color: white;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 48px 54px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(50px, 7vw, 74px);
+      font-weight: 500;
+      line-height: 0.88;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      display: block;
+      margin: 12px 0;
+      color: var(--gold);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .message {
+      max-width: 340px;
+      margin: 26px 0 30px;
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .details {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      align-items: center;
+      border-top: 1px solid rgba(184, 155, 105, 0.48);
+      border-bottom: 1px solid rgba(184, 155, 105, 0.48);
+      padding: 15px 0;
+    }
+
+    .details .label {
+      display: block;
+      color: var(--sage);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .details .value {
+      display: block;
+      margin-top: 5px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .details .date {
+      font-size: 32px;
+    }
+
+    .venue {
+      margin: 22px 0 18px;
+    }
+
+    .venue strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .venue span {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .map-button {
+      min-width: 210px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border: 1px solid var(--sage);
+      color: var(--sage-dark);
+      background: transparent;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: 180ms ease;
+    }
+
+    .map-button:hover,
+    .map-button:focus-visible {
+      color: white;
+      background: var(--sage);
+      transform: translateY(-2px);
+    }
+
+    .map-button svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .leaf {
+      position: absolute;
+      z-index: 4;
+      right: -18px;
+      bottom: -24px;
+      width: 145px;
+      height: 210px;
+      opacity: 0.42;
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        align-items: start;
+      }
+
+      .invitation {
+        width: min(440px, calc(100vw - 24px));
+        min-height: 0;
+        grid-template-columns: 1fr;
+        margin: 12px;
+      }
+
+      .photo-panel {
+        min-height: 270px;
+      }
+
+      .monogram {
+        left: 24px;
+        top: 22px;
+        width: 58px;
+        height: 58px;
+        font-size: 22px;
+      }
+
+      .content {
+        padding: 48px 24px 44px;
+      }
+
+      .eyebrow {
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: 58px;
+      }
+
+      .message {
+        margin: 20px 0 24px;
+      }
+
+      .leaf {
+        width: 100px;
+        height: 145px;
+        right: -22px;
+        bottom: -20px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .details .value {
+        font-size: 18px;
+      }
+
+      .details .date {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="invitation">
+    <section class="photo-panel" aria-label="Свадебная фотография">
+      <div class="monogram">Д&nbsp;&&nbsp;Е</div>
+    </section>
+
+    <section class="content">
+      <p class="eyebrow">Свадьба</p>
+      <h1>
+        Дмитрий
+        <span>&amp;</span>
+        Елена
+      </h1>
+
+      <p class="message">
+        Мы приглашаем вас разделить с нами самый<br>
+        счастливый день в нашей жизни
+      </p>
+
+      <div class="details" aria-label="Дата и время">
+        <div>
+          <span class="label">Декабрь</span>
+          <span class="value">суббота</span>
+        </div>
+        <div>
+          <span class="label">День</span>
+          <span class="value date">26</span>
+        </div>
+        <div>
+          <span class="label">Начало</span>
+          <span class="value">16:00</span>
+        </div>
+      </div>
+
+      <div class="venue">
+        <strong>Ресторан «Ривьера»</strong>
+        <span>г. Тверь</span>
+      </div>
+
+      <a class="map-button"
+         href="https://2gis.ru/tver/geo/6615297607883321/35.886195,56.868337"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Открыть ресторан Ривьера в 2ГИС">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/>
+        </svg>
+        Как добраться
+      </a>
+
+      <svg class="leaf" viewBox="0 0 145 210" aria-hidden="true">
+        <g fill="none" stroke="#7d8972" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M88 205C66 163 70 121 99 79"/>
+          <path d="M96 91C65 88 48 68 43 43"/>
+          <path d="M82 126C51 124 31 104 21 79"/>
+          <path d="M76 151C48 151 29 137 13 116"/>
+          <path d="M91 107C111 91 121 69 123 47"/>
+          <path d="M84 136C109 123 126 103 137 80"/>
+        </g>
+      </svg>
+    </section>
+  </main>
+</body>
+</html>
